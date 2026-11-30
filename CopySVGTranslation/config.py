@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
+NESTED_STRATEGY_TYPES = Literal["split_nested_tspans", "preserve_style", "flatten", "raise"]
+
 
 @dataclass(slots=True)
 class TranslationConfig:
@@ -25,7 +27,7 @@ class TranslationConfig:
     """Pretty-print the output SVG when saving."""
 
     # --- Nested tspan handling ---
-    nested_strategy: Literal["split_nested_tspans", "preserve_style", "flatten", "raise"] = "raise"
+    nested_strategy: str | NESTED_STRATEGY_TYPES = "raise"
     """
     How to handle nested <tspan> (and <a>) elements:
     - preserve_style / split_nested_tspans: convert nested styled tspans into sibling tspans (preferred)
